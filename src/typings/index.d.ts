@@ -1,5 +1,5 @@
 import * as Types from "./Types"
-import { defaultSettings, Settings } from "./Settings";
+import { Settings } from "./Settings";
 
 export type Segment = Types.Segment;
 export type CastData = Types.CastData;
@@ -13,7 +13,7 @@ export type BoxAdornmentData = Types.BoxAdornmentData;
 
 interface ShapecastHitbox {
 	new(instance?: Instance, raycastParams?: RaycastParams): Hitbox,
-	Settings: typeof defaultSettings,
+	Settings: Settings,
 	CastTypes: {
 		Raycast: "Raycast",
 		Blockcast: "Blockcast",
