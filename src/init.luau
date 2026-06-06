@@ -24,7 +24,7 @@ export type AdornmentData = Types.AdornmentData
 export type SphereAdornmentData = Types.SphereAdornmentData
 export type BoxAdornmentData = Types.BoxAdornmentData
 
-return {
+local ShapecastHitbox = {
 	new = require(script.Hitbox),
 	Settings = require(script.Settings),
 	CastTypes = {
@@ -33,3 +33,10 @@ return {
 		Spherecast = "Spherecast",
 	},
 }
+
+-- The TypeScript typings declare `export default ShapecastHitbox`, which roblox-ts
+-- compiles into a `.default` property access. Expose it so default imports
+-- (`import ShapecastHitbox from "@rbxts/shapecasthitbox"`) resolve at runtime.
+ShapecastHitbox.default = ShapecastHitbox
+
+return ShapecastHitbox
